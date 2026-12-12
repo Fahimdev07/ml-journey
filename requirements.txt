@@ -1,0 +1,8 @@
+# Everything except PyTorch. PyTorch for AMD (ROCm) is installed separately: see README.md.
+# Never run a plain "pip install torch" in this environment: it replaces the AMD build with a CPU-only one.
+numpy
+pandas
+matplotlib
+scikit-learn
+jupyter
+ipykernel
