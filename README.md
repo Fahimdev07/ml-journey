@@ -7,6 +7,10 @@ My machine learning notebooks and projects, following my 30-week Web Dev + ML ro
 - `notebooks/`: one notebook per topic, e.g. `week01_numpy.ipynb`
 - `check_gpu.py`: checks that PyTorch can use the GPU
 
+## Working from two computers
+
+I use this repo from a Windows desktop and a Mac. See **[SETUP_AND_SYNC.md](SETUP_AND_SYNC.md)** for the one-time setup and the daily pull/push routine. On the Mac, use `Start ML.command` and `Save to GitHub.command` in place of the `.bat` buttons.
+
 ## Two places to run code
 
 | Where | GPU | Use it for |

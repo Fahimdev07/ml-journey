@@ -1,0 +1,13 @@
+{
+  // Shared by both computers through GitHub.
+  // Check GitHub for new work every 3 minutes.
+  "git.autofetch": true,
+  // After every commit, pull then push, so GitHub always has your latest work.
+  "git.postCommitCommand": "sync",
+  "git.rebaseWhenSync": true,
+  "git.confirmSync": false,
+  // Commit all changed files when nothing is staged.
+  "git.enableSmartCommit": true,
+  // Save open files a moment after you stop typing.
+  "files.autoSave": "afterDelay"
+}
