@@ -7,10 +7,10 @@ How to work on `ml-journey` from both computers, with the same tools, and never 
 | | Mac (M3) | Windows desktop |
 | --- | --- | --- |
 | Editor | VS Code | VS Code |
-| Runs the code | Colab server (from VS Code) | Colab server, or the local AMD GPU |
-| Repo folder | `~/projects/ml-journey` | your existing `ml-journey` folder |
-| Start button | `Start ML.command` | `Start ML.bat` |
-| Save button | `Save to GitHub.command` | `Save to GitHub.bat` |
+| Runs the code | Colab server (from VS Code) | Local AMD GPU (kernel **Python 3.12 (ROCm GPU)**), or a Colab server |
+| Repo folder | `~/projects/ml-journey` | `C:\Users\WELCOME\projects\ml-journey` |
+| Start | `Start ML.command` | VS Code: **Sync Changes** |
+| Save | `Save to GitHub.command` | VS Code: **Commit** (or `Save to GitHub.bat`) |
 
 ---
 
@@ -21,7 +21,7 @@ The Mac is already done. Do these steps on the desktop.
 ### 1. Update VS Code and get this guide
 
 1. Open VS Code. If it shows an **Update** button (top right), click it and let VS Code restart.
-2. Open your `ml-journey` folder: **File > Open Folder…**, the folder that has `Start ML.bat` in it.
+2. Open your `ml-journey` folder: **File > Open Folder…** > `C:\Users\WELCOME\projects\ml-journey`.
 3. Click the **Source Control** icon on the left (the branch symbol), then **Sync Changes**. This brings the Mac's changes to the desktop, including this guide, the Mac buttons and the shared VS Code settings in `.vscode/`.
 
 > **No `ml-journey` folder on the desktop?** Press **Ctrl+Shift+P**, type **Git: Clone**, paste `https://github.com/Fahimdev07/ml-journey`, and pick `C:\Users\WELCOME\projects` as the place to put it.
@@ -53,14 +53,17 @@ If Settings Sync is already on, it installs this for you within a minute. Otherw
 
 Next time, choose **Auto Connect** instead: it reuses your server.
 
-### 5. Optional: use the desktop's own AMD GPU instead
+### 5. Use the desktop's own AMD GPU (the main way on Windows)
 
-Your desktop's Radeon RX 9070 GRE (12 GB) still works, through the `.venv` described in `README.md`.
+Your Radeon RX 9070 GRE (12 GB) runs PyTorch through ROCm. The environment is set up once and shared by every folder (see `README.md`).
 
-- **In VS Code:** **Select Kernel** > **Python Environments** > `.venv`.
-- **Or** double-click `Start ML.bat` as before (it opens Jupyter in the browser).
+1. Open a notebook.
+2. **Select Kernel** > **Jupyter Kernel** > **Python 3.12 (ROCm GPU)**.
+3. Run `notebooks/00_start_here.ipynb`: the GPU box should say `GPU ready: True` and `AMD Radeon RX 9070 GRE`.
 
-Use it for long training runs when Colab's free GPU time runs out. The same code works on both, because PyTorch for AMD also uses the `"cuda"` name.
+Switch to a Colab kernel when you are on the Mac, or if something fails on Windows ROCm. The same code works on both, because PyTorch for AMD also uses the `"cuda"` name.
+
+> **`Start ML.bat` is no longer used.** It opened Jupyter in the browser from a `.venv` inside this repo, which no longer exists. VS Code replaces it.
 
 ---
 
@@ -68,7 +71,7 @@ Use it for long training runs when Colab's free GPU time runs out. The same code
 
 ### When you START
 
-- **Mac:** double-click `Start ML.command`. **Windows:** in VS Code, click **Sync Changes** (or double-click `Start ML.bat` if you use the local GPU).
+- **Mac:** double-click `Start ML.command`. **Windows:** open the folder in VS Code and click **Sync Changes**.
 - This pulls everything you saved on the other computer.
 
 ### When you STOP
@@ -102,4 +105,4 @@ Use it for long training runs when Colab's free GPU time runs out. The same code
 | VS Code settings for this repo (`.vscode/`) | GitHub | Yes, with the repo |
 | Extensions, themes, shortcuts | VS Code Settings Sync | Yes, once turned on |
 | Roadmap ticks | Web Dev + ML Roadmap tracker | Yes |
-| Python packages | Colab (always the same) | Yes, on Colab |
+| Python packages | Colab (always the same); on Windows, the ROCm environment in `projects\aiml\.venv` | Yes on Colab; set up once on Windows |
